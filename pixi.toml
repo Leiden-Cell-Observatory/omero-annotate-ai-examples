@@ -1,0 +1,41 @@
+[workspace]
+name = "omero-annotate-ai-examples"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = "3.12.*"
+jupyterlab = "*"
+pandas = "*"
+numpy = "*"
+matplotlib = "*"
+tifffile = "*"
+imagecodecs = "*"
+pyyaml = "*"
+omero-py = ">=5.22.1,<6"
+ipywidgets = ">=8.1.9,<9"
+python-dotenv = ">=1.2.4,<2"
+# napari and micro-SAM for annotation (example 3); the versions the package is
+# tested with. napari 0.10 needs Qt 6, while matplotlib brings PyQt5, which qtpy then picks.
+micro_sam = ">=1.8,<1.9"
+napari = ">=0.6.2,<0.7"
+# image handling for the figure of example 3 (ome-zarr: Nanolive example, parked)
+ome-zarr = ">=0.21"
+scikit-image = ">=0.26.0,<0.27"
+# pairs each notebook with its .py file
+jupytext = ">=1.19.7,<2"
+
+[pypi-dependencies]
+# not on PyPI yet: installed from the repository
+bioimage-annotation-schema = { git = "https://github.com/Leiden-Cell-Observatory/bioimage-annotation-schema.git" }
+ezomero = ">=3.2.3, <4"
+# local checkout while the package is ahead of its last release; replace by the release before
+# this repository is made public
+omero-annotate-ai = { path = "../omero_annotate_ai", editable = true }
+# the "Segment with model" dock in napari (example 3); the models themselves run in
+# their own environments, made once by that repository's ./setup.sh
+napari-multi-segmenter = { git = "https://github.com/maartenpaul/napari-multi-segmenter.git" }
+bia-mifa-models = { git = "https://github.com/BioImage-Archive/bia-mifa-models.git", rev = "v1.1.5" }
+
+[tasks]
+lab = "jupyter lab"

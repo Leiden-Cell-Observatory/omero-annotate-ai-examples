@@ -1,0 +1,19 @@
+training_set,test_treatment,run,f1
+DMSO wells only,DMSO,1,0.658
+DMSO wells only,DMSO,2,0.662
+DMSO wells only,DMSO,3,0.662
+DMSO wells only,bosutinib,1,0.646
+DMSO wells only,bosutinib,2,0.647
+DMSO wells only,bosutinib,3,0.65
+DMSO wells only,flavopiridol,1,0.095
+DMSO wells only,flavopiridol,2,0.1
+DMSO wells only,flavopiridol,3,0.104
+DMSO and treated wells,DMSO,1,0.656
+DMSO and treated wells,DMSO,2,0.659
+DMSO and treated wells,DMSO,3,0.663
+DMSO and treated wells,bosutinib,1,0.657
+DMSO and treated wells,bosutinib,2,0.658
+DMSO and treated wells,bosutinib,3,0.662
+DMSO and treated wells,flavopiridol,1,0.314
+DMSO and treated wells,flavopiridol,2,0.317
+DMSO and treated wells,flavopiridol,3,0.329

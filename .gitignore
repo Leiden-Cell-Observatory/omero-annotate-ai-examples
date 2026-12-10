@@ -1,0 +1,22 @@
+# downloaded and unpacked data, and anything written next to it
+data/
+*.zip
+*.tif
+*.tiff
+*.log
+.pixi/
+.ipynb_checkpoints/
+__pycache__/
+.vscode/
+
+# parked, not part of the examples (see to_remove/README.md)
+to_remove/
+
+# example 3: image data and model output are published elsewhere (BioImage Archive, Zenodo),
+# not in this repository; the small tables next to the notebook are kept
+03_incucyte_semi_automatic/training_data_v4/
+03_incucyte_semi_automatic/incucyte_nuclei_v4_proposals/
+03_incucyte_semi_automatic/bia_staging/
+03_incucyte_semi_automatic/results_v4/predictions/
+03_incucyte_semi_automatic/models/
+03_incucyte_semi_automatic/results_v4/REPORT_SRC.md

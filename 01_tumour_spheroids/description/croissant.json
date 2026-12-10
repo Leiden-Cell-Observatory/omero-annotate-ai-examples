@@ -1,0 +1,981 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "bas": "https://w3id.org/bioimage-annotation-schema/",
+    "annotation": "cr:annotation",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "excludes": "cr:excludes",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sdVersion": "cr:sdVersion",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "unArchive": "cr:unArchive",
+    "value": "cr:value"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "spheroid-brightfield-masks",
+  "description": "Instance masks of tumour spheroids in brightfield images, made to fine-tune micro-SAM (Haspels et al. 2026). Description written afterwards from the published record.",
+  "url": "https://doi.org/10.5281/zenodo.14832406",
+  "license": "https://spdx.org/licenses/CC-BY-4.0",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Ben Haspels",
+      "givenName": "Ben",
+      "familyName": "Haspels",
+      "bas:roles": [
+        "experimentalist",
+        "data collector"
+      ]
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Maarten W. Paul",
+      "givenName": "Maarten W.",
+      "familyName": "Paul",
+      "bas:roles": [
+        "annotator"
+      ]
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Jayant Jagessar Tewari",
+      "givenName": "Jayant",
+      "familyName": "Jagessar Tewari"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Mieke Bavelaar",
+      "givenName": "Mieke",
+      "familyName": "Bavelaar"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Jos Jonkers",
+      "givenName": "Jos",
+      "familyName": "Jonkers"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Roland Kanaar",
+      "givenName": "Roland",
+      "familyName": "Kanaar"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Dik C. van Gent",
+      "givenName": "Dik C.",
+      "familyName": "van Gent"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Maayke Kuijten",
+      "givenName": "Maayke",
+      "familyName": "Kuijten",
+      "bas:roles": [
+        "project manager"
+      ]
+    }
+  ],
+  "contributor": [
+    {
+      "@type": "sc:Person",
+      "name": "Maarten W. Paul",
+      "givenName": "Maarten W.",
+      "familyName": "Paul"
+    }
+  ],
+  "dateCreated": "2025-02-07T00:00:00+00:00",
+  "datePublished": "2025-02-07T00:00:00+00:00",
+  "version": "1.0.0",
+  "keywords": [
+    "spheroids",
+    "brightfield microscopy",
+    "instance segmentation",
+    "breast cancer",
+    "micro-SAM"
+  ],
+  "citation": [
+    {
+      "@type": "sc:ScholarlyArticle",
+      "@id": "https://doi.org/10.1038/s43856-025-01359-8",
+      "name": "High-throughput spheroid-based assay for functional breast cancer precision medicine facilitated by deep learning",
+      "author": "Haspels B, Paul MW, Jagessar Tewari J, Bavelaar M, Komar ZM, Jonkers J, Kanaar R, van Gent DC, Kuijten MMP",
+      "identifier": "https://doi.org/10.1038/s43856-025-01359-8",
+      "datePublished": "2026"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "sc:WebPage",
+      "url": "https://github.com/maartenpaul/spheroidAnalysis",
+      "description": "Analysis code"
+    }
+  ],
+  "prov:wasDerivedFrom": {
+    "@type": "sc:Dataset",
+    "description": "Brightfield images of spheroids (8-bit, converted from RGB), in two zip files of the record",
+    "identifier": "10.5281/zenodo.14832406",
+    "url": "https://zenodo.org/records/14832406"
+  },
+  "rai:dataAnnotationProtocol": "Instance masks of spheroids: the annotator drew a rectangle around each spheroid in the micro-SAM napari plugin and the predicted mask was saved. Annotation method: semi-automatic. Tool: micro-sam 1.0.1 (interactive). Criteria: Spheroids in the image, each segmented from a rectangle prompt. Rules for which objects to include were not recorded.",
+  "rai:dataAnnotationPlatform": [
+    "micro-sam 1.0.1"
+  ],
+  "bas:schema_version": "0.1.0",
+  "bas:ai_models_trained": [
+    "https://doi.org/10.5281/zenodo.14832406"
+  ],
+  "bas:study": {
+    "@type": "bas:Study",
+    "bas:title": "High-throughput spheroid-based assay for functional breast cancer precision medicine facilitated by deep learning",
+    "bas:description": "Spheroids of eight tumour models (four sensitive, four resistant), imaged in brightfield on day 0, 4 and 7, in four molds per model.",
+    "bas:imaging_method": "bright-field microscopy",
+    "bas:publications": [
+      {
+        "@type": "sc:ScholarlyArticle",
+        "bas:title": "High-throughput spheroid-based assay for functional breast cancer precision medicine facilitated by deep learning",
+        "bas:authors": "Haspels B, Paul MW, Jagessar Tewari J, Bavelaar M, Komar ZM, Jonkers J, Kanaar R, van Gent DC, Kuijten MMP",
+        "bas:doi": "https://doi.org/10.1038/s43856-025-01359-8",
+        "bas:year": 2026
+      }
+    ]
+  },
+  "bas:methodology": {
+    "@type": "bas:Methodology",
+    "bas:overview": "Instance masks of spheroids: the annotator drew a rectangle around each spheroid in the micro-SAM napari plugin and the predicted mask was saved.",
+    "bas:annotation_types": [
+      "segmentation_mask"
+    ],
+    "bas:mask_kind": "instance",
+    "bas:method": "semi_automatic",
+    "bas:criteria": "Spheroids in the image, each segmented from a rectangle prompt. Rules for which objects to include were not recorded.",
+    "bas:annotators": [
+      {
+        "@type": "sc:Person",
+        "sc:givenName": "Maarten W.",
+        "sc:familyName": "Paul"
+      }
+    ],
+    "bas:tools": [
+      {
+        "@type": "sc:SoftwareApplication",
+        "sc:name": "micro-sam",
+        "sc:softwareVersion": "1.0.1",
+        "bas:mode": "interactive"
+      }
+    ]
+  },
+  "bas:sampling": {
+    "@type": "bas:Sampling",
+    "bas:label_channel": 0,
+    "bas:input_channels": [
+      0
+    ]
+  },
+  "bas:split": {
+    "@type": "bas:Split",
+    "bas:strategy": "random_split",
+    "bas:unit": "image",
+    "bas:rationale": "Two images were drawn at random for every tumour model, day and mold; one was put in training and one in validation. Images of the same model, day and mold are therefore on both sides of the split, and there is no test set. Reconstructed from the file names and the original code; not recorded when the set was made."
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "set-file",
+      "name": "annotation-set.yaml",
+      "contentUrl": "annotation-set.yaml",
+      "encodingFormat": "application/yaml",
+      "sha256": "6f0edf430e9716b1bf70444395cf3d78e2e1925dc4c984e5238613ce9bf759ae",
+      "conformsTo": "https://w3id.org/bioimage-annotation-schema/0.1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "records-file",
+      "name": "annotation-records.csv",
+      "contentUrl": "annotation-records.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "331f424d203c1b4b0e765b9a671726f60219293236bcd50ced8e5b36a14893ec"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "mask-files",
+      "name": "mask-files",
+      "description": "The masks of the annotated records.",
+      "encodingFormat": "image/tiff",
+      "includes": [
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d0_1_CS1_set_2_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d0_2_CS1_set_2_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d0_3_CS1_set_2_mold_3_4.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d0_4_CS1_set_2_mold_4_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d4_1_CS1_set_2_mold_1_4.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d4_2_CS1_set_2_mold_2_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d4_3_CS1_set_2_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d4_4_CS1_set_2_mold_4_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d7_1_CS1_set_2_mold_1_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d7_2_CS1_set_2_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d7_3_CS1_set_2_mold_3_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS1-2_d7_4_CS1_set_2_mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d0_1_CS2A__mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d0_2_CS2A__mold_2_4.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d0_3_CS2A__mold_3_4.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d0_4_CS2A__mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d4_1_CS2A_mold_1_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d4_2_CS2A_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d4_3_CS2A_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d4_4_CS2A_mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d7_1_CS2A_mold_1_3.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d7_2_CS2A_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d7_3_CS2A_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2A_d7_4_CS2A_mold_4_3.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d0_1_CS2B__mold_1_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d0_2_CS2B__mold_2_9.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d0_3_CS2B__mold_3_10.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d0_4_CS2B__mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d4_1_CS2B_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d4_2_CS2B_mold_2_3.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d4_3_CS2B_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d4_4_CS2B_mold_4_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d7_1_CS2B_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d7_2_CS2B_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d7_3_CS2B_mold_3_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS2B_d7_4_CS2B_mold_4_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d0_1_CS5_mold_1_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d0_2_CS5_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d0_3_CS5_mold_3_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d0_4_CS5_mold_4_3.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d4_1_CS5_mold_1_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d4_2_CS5_mold_2_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d4_3_CS5_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d4_4_CS5_mold_4_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d7_1_CS5_mold_1_5.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d7_2_CS5_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d7_3_CS5_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_labels/CS5_d7_4_CS5_mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d0_1_CS1_set_2_mold_1_7.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d0_2_CS1_set_2_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d0_3_CS1_set_2_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d0_4_CS1_set_2_mold_4_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d4_1_CS1_set_2_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d4_2_CS1_set_2_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d4_3_CS1_set_2_mold_3_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d4_4_CS1_set_2_mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d7_1_CS1_set_2_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d7_2_CS1_set_2_mold_2_7.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d7_3_CS1_set_2_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS1-2_d7_4_CS1_set_2_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d0_1_CS2A__mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d0_2_CS2A__mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d0_3_CS2A__mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d0_4_CS2A__mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d4_1_CS2A_mold_1_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d4_2_CS2A_mold_2_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d4_3_CS2A_mold_3_7.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d4_4_CS2A_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d7_1_CS2A_mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d7_2_CS2A_mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d7_3_CS2A_mold_3_6.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2A_d7_4_CS2A_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d0_1_CS2B__mold_1_5.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d0_2_CS2B__mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d0_3_CS2B__mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d0_4_CS2B__mold_4_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d4_1_CS2B_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d4_2_CS2B_mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d4_3_CS2B_mold_3_5.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d4_4_CS2B_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d7_1_CS2B_mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d7_2_CS2B_mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d7_3_CS2B_mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS2B_d7_4_CS2B_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d0_1_CS5_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d0_2_CS5_mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d0_3_CS5_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d0_4_CS5_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d4_1_CS5_mold_1_4.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d4_2_CS5_mold_2_3.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d4_3_CS5_mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d4_4_CS5_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d7_1_CS5_mold_1_1.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d7_2_CS5_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d7_3_CS5_mold_3_6.tif",
+        "sensitive_training_data/sensitive_validation_labels/CS5_d7_4_CS5_mold_4_1.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d0_1_CR1_d0_mold_1_8.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d0_2_CR1_d0_mold_2_8.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d0_3_CR1_d0_mold_3_9.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d0_4_CR1_d0_mold_4_5.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d4_1_CR1_d4_mold_1_14.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d4_2_CR1_d4_mold_2_10.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d4_3_CR1_d4_mold_3_13.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d4_4_CR1_d4_mold_4_16.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d7_1_Image_24735.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d7_2_Image_24749.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d7_3_Image_24763.tif",
+        "resistant_training_data/resistant_training_labels/CR1_d7_4_Image_24777.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d0_1_Image_25049.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d0_2_Image_25060.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d0_3_Image_25068.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d0_4_Image_25086.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d4_1_Image_25291.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d4_2_Image_25296.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d4_3_Image_25315.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d4_4_Image_25325.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d7_1_Image_25493.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d7_2_Image_25504.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d7_3_Image_25517.tif",
+        "resistant_training_data/resistant_training_labels/CR4A_d7_4_Image_25533.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d0_1_Image_25096.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d0_2_Image_25112.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d0_3_Image_25120.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d0_4_Image_25137.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d4_1_Image_25339.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d4_2_Image_25352.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d4_3_Image_25365.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d4_4_Image_25374.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d7_1_Image_25441.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d7_2_Image_25457.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d7_3_Image_25463.tif",
+        "resistant_training_data/resistant_training_labels/CR4B_d7_4_Image_25482.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d0_1_Image_25917.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d0_2_Image_25927.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d0_3_Image_25933.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d0_4_Image_25951.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d4_1_Image_26089.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d4_2_Image_26103.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d4_3_Image_26113.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d4_4_Image_26125.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d7_1_Image_26150.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d7_2_Image_26157.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d7_3_Image_26171.tif",
+        "resistant_training_data/resistant_training_labels/CR5_d7_4_Image_26187.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d0_1_CR1_d0_mold_1_3.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d0_2_CR1_d0_mold_2_1.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d0_3_CR1_d0_mold_3_5.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d0_4_CR1_d0_mold_4_2.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d4_1_CR1_d4_mold_1_11.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d4_2_CR1_d4_mold_2_5.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d4_3_CR1_d4_mold_3_7.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d4_4_CR1_d4_mold_4_7.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d7_1_Image_24734.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d7_2_Image_24747.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d7_3_Image_24757.tif",
+        "resistant_training_data/resistant_validation_labels/CR1_d7_4_Image_24776.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d0_1_Image_25044.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d0_2_Image_25053.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d0_3_Image_25064.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d0_4_Image_25078.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d4_1_Image_25285.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d4_2_Image_25294.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d4_3_Image_25308.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d4_4_Image_25320.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d7_1_Image_25485.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d7_2_Image_25497.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d7_3_Image_25513.tif",
+        "resistant_training_data/resistant_validation_labels/CR4A_d7_4_Image_25531.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d0_1_Image_25094.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d0_2_Image_25109.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d0_3_Image_25119.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d0_4_Image_25129.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d4_1_Image_25334.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d4_2_Image_25348.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d4_3_Image_25362.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d4_4_Image_25366.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d7_1_Image_25440.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d7_2_Image_25447.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d7_3_Image_25460.tif",
+        "resistant_training_data/resistant_validation_labels/CR4B_d7_4_Image_25471.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d0_1_Image_25913.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d0_2_Image_25924.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d0_3_Image_25932.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d0_4_Image_25947.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d4_1_Image_26084.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d4_2_Image_26100.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d4_3_Image_26111.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d4_4_Image_26123.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d7_1_Image_26146.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d7_2_Image_26154.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d7_3_Image_26164.tif",
+        "resistant_training_data/resistant_validation_labels/CR5_d7_4_Image_26186.tif"
+      ]
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-files",
+      "name": "image-files",
+      "description": "The annotated image regions.",
+      "encodingFormat": "image/tiff",
+      "includes": [
+        "sensitive_training_data/sensitive_training_input/CS1-2_d0_1_CS1_set_2_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d0_2_CS1_set_2_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d0_3_CS1_set_2_mold_3_4.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d0_4_CS1_set_2_mold_4_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d4_1_CS1_set_2_mold_1_4.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d4_2_CS1_set_2_mold_2_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d4_3_CS1_set_2_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d4_4_CS1_set_2_mold_4_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d7_1_CS1_set_2_mold_1_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d7_2_CS1_set_2_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d7_3_CS1_set_2_mold_3_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS1-2_d7_4_CS1_set_2_mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d0_1_CS2A__mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d0_2_CS2A__mold_2_4.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d0_3_CS2A__mold_3_4.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d0_4_CS2A__mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d4_1_CS2A_mold_1_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d4_2_CS2A_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d4_3_CS2A_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d4_4_CS2A_mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d7_1_CS2A_mold_1_3.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d7_2_CS2A_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d7_3_CS2A_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2A_d7_4_CS2A_mold_4_3.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d0_1_CS2B__mold_1_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d0_2_CS2B__mold_2_9.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d0_3_CS2B__mold_3_10.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d0_4_CS2B__mold_4_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d4_1_CS2B_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d4_2_CS2B_mold_2_3.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d4_3_CS2B_mold_3_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d4_4_CS2B_mold_4_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d7_1_CS2B_mold_1_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d7_2_CS2B_mold_2_6.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d7_3_CS2B_mold_3_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS2B_d7_4_CS2B_mold_4_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d0_1_CS5_mold_1_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d0_2_CS5_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d0_3_CS5_mold_3_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d0_4_CS5_mold_4_3.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d4_1_CS5_mold_1_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d4_2_CS5_mold_2_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d4_3_CS5_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d4_4_CS5_mold_4_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d7_1_CS5_mold_1_5.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d7_2_CS5_mold_2_8.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d7_3_CS5_mold_3_7.tif",
+        "sensitive_training_data/sensitive_training_input/CS5_d7_4_CS5_mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d0_1_CS1_set_2_mold_1_7.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d0_2_CS1_set_2_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d0_3_CS1_set_2_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d0_4_CS1_set_2_mold_4_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d4_1_CS1_set_2_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d4_2_CS1_set_2_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d4_3_CS1_set_2_mold_3_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d4_4_CS1_set_2_mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d7_1_CS1_set_2_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d7_2_CS1_set_2_mold_2_7.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d7_3_CS1_set_2_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS1-2_d7_4_CS1_set_2_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d0_1_CS2A__mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d0_2_CS2A__mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d0_3_CS2A__mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d0_4_CS2A__mold_4_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d4_1_CS2A_mold_1_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d4_2_CS2A_mold_2_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d4_3_CS2A_mold_3_7.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d4_4_CS2A_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d7_1_CS2A_mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d7_2_CS2A_mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d7_3_CS2A_mold_3_6.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2A_d7_4_CS2A_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d0_1_CS2B__mold_1_5.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d0_2_CS2B__mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d0_3_CS2B__mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d0_4_CS2B__mold_4_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d4_1_CS2B_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d4_2_CS2B_mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d4_3_CS2B_mold_3_5.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d4_4_CS2B_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d7_1_CS2B_mold_1_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d7_2_CS2B_mold_2_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d7_3_CS2B_mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS2B_d7_4_CS2B_mold_4_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d0_1_CS5_mold_1_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d0_2_CS5_mold_2_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d0_3_CS5_mold_3_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d0_4_CS5_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d4_1_CS5_mold_1_4.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d4_2_CS5_mold_2_3.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d4_3_CS5_mold_3_2.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d4_4_CS5_mold_4_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d7_1_CS5_mold_1_1.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d7_2_CS5_mold_2_6.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d7_3_CS5_mold_3_6.tif",
+        "sensitive_training_data/sensitive_validation_input/CS5_d7_4_CS5_mold_4_1.tif",
+        "resistant_training_data/resistant_training_input/CR1_d0_1_CR1_d0_mold_1_8.tif",
+        "resistant_training_data/resistant_training_input/CR1_d0_2_CR1_d0_mold_2_8.tif",
+        "resistant_training_data/resistant_training_input/CR1_d0_3_CR1_d0_mold_3_9.tif",
+        "resistant_training_data/resistant_training_input/CR1_d0_4_CR1_d0_mold_4_5.tif",
+        "resistant_training_data/resistant_training_input/CR1_d4_1_CR1_d4_mold_1_14.tif",
+        "resistant_training_data/resistant_training_input/CR1_d4_2_CR1_d4_mold_2_10.tif",
+        "resistant_training_data/resistant_training_input/CR1_d4_3_CR1_d4_mold_3_13.tif",
+        "resistant_training_data/resistant_training_input/CR1_d4_4_CR1_d4_mold_4_16.tif",
+        "resistant_training_data/resistant_training_input/CR1_d7_1_Image_24735.tif",
+        "resistant_training_data/resistant_training_input/CR1_d7_2_Image_24749.tif",
+        "resistant_training_data/resistant_training_input/CR1_d7_3_Image_24763.tif",
+        "resistant_training_data/resistant_training_input/CR1_d7_4_Image_24777.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d0_1_Image_25049.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d0_2_Image_25060.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d0_3_Image_25068.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d0_4_Image_25086.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d4_1_Image_25291.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d4_2_Image_25296.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d4_3_Image_25315.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d4_4_Image_25325.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d7_1_Image_25493.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d7_2_Image_25504.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d7_3_Image_25517.tif",
+        "resistant_training_data/resistant_training_input/CR4A_d7_4_Image_25533.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d0_1_Image_25096.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d0_2_Image_25112.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d0_3_Image_25120.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d0_4_Image_25137.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d4_1_Image_25339.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d4_2_Image_25352.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d4_3_Image_25365.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d4_4_Image_25374.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d7_1_Image_25441.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d7_2_Image_25457.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d7_3_Image_25463.tif",
+        "resistant_training_data/resistant_training_input/CR4B_d7_4_Image_25482.tif",
+        "resistant_training_data/resistant_training_input/CR5_d0_1_Image_25917.tif",
+        "resistant_training_data/resistant_training_input/CR5_d0_2_Image_25927.tif",
+        "resistant_training_data/resistant_training_input/CR5_d0_3_Image_25933.tif",
+        "resistant_training_data/resistant_training_input/CR5_d0_4_Image_25951.tif",
+        "resistant_training_data/resistant_training_input/CR5_d4_1_Image_26089.tif",
+        "resistant_training_data/resistant_training_input/CR5_d4_2_Image_26103.tif",
+        "resistant_training_data/resistant_training_input/CR5_d4_3_Image_26113.tif",
+        "resistant_training_data/resistant_training_input/CR5_d4_4_Image_26125.tif",
+        "resistant_training_data/resistant_training_input/CR5_d7_1_Image_26150.tif",
+        "resistant_training_data/resistant_training_input/CR5_d7_2_Image_26157.tif",
+        "resistant_training_data/resistant_training_input/CR5_d7_3_Image_26171.tif",
+        "resistant_training_data/resistant_training_input/CR5_d7_4_Image_26187.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d0_1_CR1_d0_mold_1_3.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d0_2_CR1_d0_mold_2_1.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d0_3_CR1_d0_mold_3_5.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d0_4_CR1_d0_mold_4_2.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d4_1_CR1_d4_mold_1_11.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d4_2_CR1_d4_mold_2_5.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d4_3_CR1_d4_mold_3_7.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d4_4_CR1_d4_mold_4_7.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d7_1_Image_24734.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d7_2_Image_24747.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d7_3_Image_24757.tif",
+        "resistant_training_data/resistant_validation_input/CR1_d7_4_Image_24776.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d0_1_Image_25044.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d0_2_Image_25053.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d0_3_Image_25064.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d0_4_Image_25078.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d4_1_Image_25285.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d4_2_Image_25294.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d4_3_Image_25308.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d4_4_Image_25320.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d7_1_Image_25485.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d7_2_Image_25497.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d7_3_Image_25513.tif",
+        "resistant_training_data/resistant_validation_input/CR4A_d7_4_Image_25531.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d0_1_Image_25094.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d0_2_Image_25109.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d0_3_Image_25119.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d0_4_Image_25129.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d4_1_Image_25334.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d4_2_Image_25348.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d4_3_Image_25362.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d4_4_Image_25366.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d7_1_Image_25440.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d7_2_Image_25447.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d7_3_Image_25460.tif",
+        "resistant_training_data/resistant_validation_input/CR4B_d7_4_Image_25471.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d0_1_Image_25913.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d0_2_Image_25924.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d0_3_Image_25932.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d0_4_Image_25947.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d4_1_Image_26084.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d4_2_Image_26100.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d4_3_Image_26111.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d4_4_Image_26123.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d7_1_Image_26146.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d7_2_Image_26154.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d7_3_Image_26164.tif",
+        "resistant_training_data/resistant_validation_input/CR5_d7_4_Image_26186.tif"
+      ]
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "annotations",
+      "description": "One record per annotation with a saved mask: the mask and the columns of the records table.",
+      "key": {
+        "@id": "annotations/annotation_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/mask_file",
+          "description": "Path of the mask, relative to the set's folder.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "mask-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^(.+)$"
+            }
+          },
+          "references": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "mask_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/mask",
+          "description": "The mask. Instance mask: each object has its own pixel value.",
+          "dataType": [
+            "sc:ImageObject",
+            "cr:Label",
+            "cr:SegmentationMask"
+          ],
+          "source": {
+            "fileSet": {
+              "@id": "mask-files"
+            },
+            "extract": {
+              "fileProperty": "content"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/annotation_id",
+          "description": "Identifier of the annotation, unique within the set. Files are named after it.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "annotation_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/image_uri",
+          "description": "The source image - omero:image:<id>, an http(s) URL of an OME-Zarr image, or another resolvable URI.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "image_uri"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/image_name",
+          "description": "Name of the source image, for people.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "image_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/well_metadata",
+          "description": "Key-value metadata of the well as a JSON object, e.g. {\"cell_line\":\"U2OS\"}.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "well_metadata"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/channel",
+          "description": "Channel annotated, from 0.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "channel"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/split",
+          "description": "Split the annotation belongs to.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "split"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "splits/name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/status",
+          "description": "State of the annotation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/annotation_type",
+          "description": "Kind of annotation, using MIFA's values.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "annotation_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/input_file",
+          "description": "Path of the annotated image region, relative to the set's folder.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "input_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/input_digest",
+          "description": "Pixel SHA-256 of the annotated image region.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "input_digest"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "annotations/mask_digest",
+          "description": "Pixel SHA-256 of the mask.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "mask_digest"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "splits",
+      "description": "Split: 96 training, 96 validation, assigned per image (Two images were drawn at random for every tumour model, day and mold; one was put in training and one in validation. Images of the same model, day and mold are therefore on both sides of the split, and there is no test set. Reconstructed from the file names and the original code; not recorded when the set was made).",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "splits/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "splits/name",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/url",
+          "dataType": "sc:URL"
+        }
+      ],
+      "data": [
+        {
+          "splits/name": "training",
+          "splits/url": "cr:TrainingSplit"
+        },
+        {
+          "splits/name": "validation",
+          "splits/url": "cr:ValidationSplit"
+        },
+        {
+          "splits/name": "test",
+          "splits/url": "cr:TestSplit"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "images",
+      "description": "The annotated image region of each annotation; annotation_id and input_file are those of annotations.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "images/input_file",
+          "description": "Path of the annotated image region, relative to the set's folder.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^(.+)$"
+            }
+          },
+          "references": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "input_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "images/image",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "image-files"
+            },
+            "extract": {
+              "fileProperty": "content"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "images/annotation_id",
+          "description": "Identifier of the annotation, unique within the set. Files are named after it.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "records-file"
+            },
+            "extract": {
+              "column": "annotation_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "classes",
+      "description": "The annotation classes.",
+      "dataType": "sc:Enumeration",
+      "key": {
+        "@id": "classes/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "classes/name",
+          "description": "Name of the class, e.g. nucleus.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "classes/name": "spheroid"
+        }
+      ]
+    }
+  ]
+}

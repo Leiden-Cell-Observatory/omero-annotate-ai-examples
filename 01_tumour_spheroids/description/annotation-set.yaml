@@ -1,0 +1,91 @@
+schema_version: 0.1.0
+name: spheroid-brightfield-masks
+description: Instance masks of tumour spheroids in brightfield images, made to fine-tune
+  micro-SAM (Haspels et al. 2026). Description written afterwards from the published
+  record.
+created: '2025-02-07T00:00:00Z'
+license: CC-BY-4.0
+url: https://doi.org/10.5281/zenodo.14832406
+version: 1.0.0
+ai_models_trained:
+- https://doi.org/10.5281/zenodo.14832406
+authors:
+- first_name: Ben
+  last_name: Haspels
+  roles:
+  - experimentalist
+  - data collector
+- first_name: Maarten W.
+  last_name: Paul
+  roles:
+  - annotator
+- first_name: Jayant
+  last_name: Jagessar Tewari
+- first_name: Mieke
+  last_name: Bavelaar
+- first_name: Jos
+  last_name: Jonkers
+- first_name: Roland
+  last_name: Kanaar
+- first_name: Dik C.
+  last_name: van Gent
+- first_name: Maayke
+  last_name: Kuijten
+  roles:
+  - project manager
+keywords:
+- spheroids
+- brightfield microscopy
+- instance segmentation
+- breast cancer
+- micro-SAM
+links:
+- url: https://github.com/maartenpaul/spheroidAnalysis
+  description: Analysis code
+study:
+  title: High-throughput spheroid-based assay for functional breast cancer precision
+    medicine facilitated by deep learning
+  description: Spheroids of eight tumour models (four sensitive, four resistant),
+    imaged in brightfield on day 0, 4 and 7, in four molds per model.
+  imaging_method: bright-field microscopy
+  publications:
+  - title: High-throughput spheroid-based assay for functional breast cancer precision
+      medicine facilitated by deep learning
+    authors: Haspels B, Paul MW, Jagessar Tewari J, Bavelaar M, Komar ZM, Jonkers
+      J, Kanaar R, van Gent DC, Kuijten MMP
+    doi: https://doi.org/10.1038/s43856-025-01359-8
+    year: 2026
+source_dataset:
+  description: Brightfield images of spheroids (8-bit, converted from RGB), in two
+    zip files of the record
+  identifier: 10.5281/zenodo.14832406
+  url: https://zenodo.org/records/14832406
+methodology:
+  overview: 'Instance masks of spheroids: the annotator drew a rectangle around each
+    spheroid in the micro-SAM napari plugin and the predicted mask was saved.'
+  annotation_types:
+  - segmentation_mask
+  mask_kind: instance
+  method: semi_automatic
+  criteria: Spheroids in the image, each segmented from a rectangle prompt. Rules
+    for which objects to include were not recorded.
+  annotators:
+  - first_name: Maarten W.
+    last_name: Paul
+  tools:
+  - name: micro-sam
+    version: 1.0.1
+    mode: interactive
+classes:
+- name: spheroid
+sampling:
+  label_channel: 0
+  input_channels:
+  - 0
+split:
+  strategy: random_split
+  unit: image
+  rationale: Two images were drawn at random for every tumour model, day and mold;
+    one was put in training and one in validation. Images of the same model, day and
+    mold are therefore on both sides of the split, and there is no test set. Reconstructed
+    from the file names and the original code; not recorded when the set was made.

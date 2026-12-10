@@ -1,0 +1,116 @@
+# Nuclei in Incucyte time-lapse images, set B: Cellpose-SAM proposes on the nuclear marker
+# (iRFP) for all patches, then you review them in micro-SAM with phase contrast shown next
+# to it (annotate_v4.ipynb).
+#
+# DRAFT 2026-12-09, not created in OMERO yet. Read the TO CHECK lines first: after the set
+# is created, changing the sampling or the split means a new set.
+#
+# Role (see the plan): a model is first trained on automatic iRFP labels (set A, from
+# project_incucyte_AI_segmentation). This small hand-corrected set fine-tunes it and its
+# test split is the benchmark for both models. The automatic labels are wrong where the
+# marker misleads, mainly dead cells in the flavopiridol wells.
+#
+# Differences from v2: without Hs_iRFP (iRFP too weak for reliable labels), timepoints
+# 8 and 24 instead of t=24 only, split by field instead of by well.
+#
+# Size: 8 wells x 4 fields = 32 images; 2 timepoints x 1 patch each = 64 patches.
+# By split (1 / 1 / 2 fields per well): 16 training, 16 validation, 32 test.
+# Test per treatment: flavopiridol 8 patches, bosutinib 8, DMSO 16. The test is the larger
+# part on purpose: it is the benchmark for the models trained on automatic labels too.
+# The package samples every image the same way, so extra weight on flavopiridol cannot
+# be expressed; 64 evenly is the nearest to the 48 planned.
+# TO CHECK:
+#   - timepoints are fixed at 8 and 24 for every field. Timepoint 0 is blank in 14 fields
+#     and has to stay out, and mode: random cannot leave a timepoint out (it draws from
+#     all of them). Random draws from a listed range are asked for in an issue on
+#     omero_annotate_ai; until then two fixed timepoints, one early and one late.
+#   - stratify_by: [well] gives every well 1 training, 1 validation and 2 test fields
+#     (simulated with plan_split). The first attempt, set incucyte_nuclei_v4 on OMERO,
+#     was stratified by cell line and treatment and put no treated field in training
+#     (the package fills test and validation first, over the strata in turn): not used.
+#     Look at the split report before annotating.
+#   - set A has to be trained with this same field assignment (export the split report).
+config_version: 4
+name: incucyte_nuclei_v4
+description: >-
+  Instance masks of nuclei in phase-contrast and iRFP time-lapse images (Incucyte) of two
+  breast cancer cell lines with a nuclear marker (iRFP), treated with DMSO (control),
+  flavopiridol or bosutinib. Masks were proposed by Cellpose-SAM on the nuclear marker and
+  corrected by hand, leaving out dead cells that are bright in iRFP. The set fine-tunes
+  and tests a model that finds nuclei in phase contrast alone and was first trained on
+  automatic labels of the same plate.
+license: CC-BY-4.0
+keywords: [nuclei, phase contrast, label-free, segmentation, high-content screening]
+
+omero_server:
+  host: omero.services.universiteitleiden.nl:4064
+  web_url: https://omero.services.universiteitleiden.nl/webclient/
+
+omero:
+  container_type: plate
+  container_id: 4176                # the Incucyte plate (iRFP + phase contrast)
+  well_filters:
+    cellline: [MDA_iRFP, HCC_iRFP]  # Hs_iRFP left out: nuclear marker too weak
+
+study:
+  title: Label-free segmentation of nuclei in Incucyte time-lapse imaging
+  organism: Homo sapiens
+  imaging_method: phase contrast and widefield fluorescence (Incucyte)
+
+methodology:
+  overview: Nuclei proposed by Cellpose-SAM on the nuclear marker, reviewed and corrected by hand in micro-SAM
+  annotation_types: [segmentation_mask]
+  mask_kind: instance
+  method: semi_automatic
+  # TO CHECK: the two rules below are a proposal, write them as you will apply them.
+  criteria: >-
+    Every nucleus of a live cell in the patch, including nuclei cut by the patch edge.
+    Dead cells and debris are not labelled, also when they are bright in iRFP: cells that
+    are rounded with a bright ring or fragmented in phase contrast. Dividing cells are
+    labelled: one mask for the chromatin while it is one mass, two masks once two masses
+    are separate. Cellpose-SAM proposals on iRFP, reviewed and corrected by hand; patches
+    without nuclei are kept, with an empty mask.
+  coverage: all
+  # Tools are filled in by the package: micro-SAM from ai_model (the model used for
+  # correcting, not the model trained later), and the model that proposed each mask
+  # (Cellpose-SAM cpsam_v2, recorded per patch by annotate_v4.ipynb).
+  # TO CHECK: licence of the Cellpose-SAM weights before publishing.
+
+classes:
+  - name: nucleus
+    ontology_term: http://purl.obolibrary.org/obo/GO_0005634
+
+sampling:
+  label_channel: 0                  # iRFP: drawn on
+  input_channels: [1]               # phase contrast: what the model learns from
+  timepoints: {mode: specific, values: [8, 24]}  # per image; early and late, never 0
+  patches: {width: 160, height: 160, per_image: 1, random: true}
+
+display:
+  label_colormap: magenta           # nuclei (iRFP), drawn on
+  context_channels: [1]
+  context_channel_names: [phase contrast]
+  context_channel_colormaps: [gray]
+
+split:
+  strategy: random_split
+  unit: image                       # one image = one field with all its timepoints
+  stratify_by: [well]
+  rationale: >-
+    Split by field: all timepoints of a field stay in one split, because they show the
+    same cells. Fields of one well are in different splits, so the test measures
+    performance on unseen positions in wells the model has seen, not on unseen wells or
+    plates. Stratified by well (one cell line and treatment each) so that every condition is in
+    every split and the models can be tested per treatment.
+  seed: 20261209
+
+training:
+  train_n: 8                        # images (fields): 1 per well
+  validate_n: 8                     # 1 per well
+  test_n: 16                        # 2 per well
+
+ai_model:
+  pretrained_from: vit_b_lm
+
+workflow:
+  batch_size: 8                     # patches per napari window; masks are saved when it closes
