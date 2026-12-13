@@ -1,5 +1,5 @@
 """What the notebook needs beyond omero-annotate-ai: proposals, the micro-SAM 1.8 annotator, the
-review list and the split report.
+review list and the table of the division into subsets.
 
 - ``CellposeProposals``: an annotator that lets Cellpose-SAM segment every patch, without napari,
   and keeps a copy of each proposal in ``proposals/`` (a review replaces the mask on OMERO).
@@ -12,7 +12,6 @@ review list and the split report.
 
 import importlib
 import os
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -168,22 +167,3 @@ def review(ts, annotator, ids, note):
         session.finish(status="interrupted")
         raise
     session.finish(note)
-
-
-def add_phase_contrast(bundle, rows, training_data):
-    """Put the phase-contrast patch of every annotated patch next to the BioImage Archive bundle.
-
-    The package puts the annotated channel (iRFP) in the bundle; the model input of this set is
-    phase contrast, taken here from the training data export.
-    """
-    folder = {"training": "train", "validation": "val", "test": "test"}
-    phase = Path(bundle) / "images_phase_contrast"
-    phase.mkdir(exist_ok=True)
-    lines = ["Files\tannotated_image\tCategory\tChannel"]
-    for row in rows:
-        source = Path(training_data) / f"{folder[row.category]}_input" / f"{row.annotation_id}.tif"
-        shutil.copy2(source, phase / source.name)
-        lines.append(f"images_phase_contrast/{source.name}\timages/{row.annotation_id}.tif"
-                     f"\t{row.category}\tphase contrast")
-    (Path(bundle) / "file_list_phase_contrast.tsv").write_text("\n".join(lines) + "\n")
-    return len(lines) - 1

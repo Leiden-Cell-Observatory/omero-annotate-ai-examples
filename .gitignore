@@ -12,13 +12,13 @@ __pycache__/
 # parked, not part of the examples (see to_remove/README.md)
 to_remove/
 
-# example 3: image data and model output are published elsewhere (BioImage Archive, Zenodo),
+# example 2: image data and model output are published elsewhere (BioImage Archive, Zenodo),
 # not in this repository; the small tables next to the notebook are kept
-03_incucyte_semi_automatic/training_data/
-03_incucyte_semi_automatic/proposals/
-03_incucyte_semi_automatic/bia_staging/
-03_incucyte_semi_automatic/bia_bundle/
-03_incucyte_semi_automatic/results/predictions/
-03_incucyte_semi_automatic/models/
-03_incucyte_semi_automatic/results/REPORT_SRC.md
-03_incucyte_semi_automatic/deposits/*/upload/
+02_incucyte_semi_automatic/training_data/
+02_incucyte_semi_automatic/proposals/
+02_incucyte_semi_automatic/bia_staging/
+02_incucyte_semi_automatic/bia_bundle/
+02_incucyte_semi_automatic/results/predictions/
+02_incucyte_semi_automatic/models/
+02_incucyte_semi_automatic/results/REPORT_SRC.md
+02_incucyte_semi_automatic/deposits/*/upload/

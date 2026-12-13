@@ -18,13 +18,12 @@ export_training_set(ts.table_id, "training_data", conn)                   # imag
 ts.write_ro_crate(); ts.write_croissant()                                  # the description, for sharing
 ```
 
-The examples below follow these steps on real data.
+The two examples follow these steps on real data, one for each dataset of the paper.
 
-| Folder | Example | State |
+| Folder | Example | Needs |
 |---|---|---|
-| `01_tumour_spheroids` | A published training set (Zenodo 10.5281/zenodo.14832406) described afterwards with the schema | Runs from the public record |
-| `02_phase_contrast_automatic_labels` | Automatic labels from a nuclear marker; which wells to annotate | Chart from values read back from a poster chart, see the notebook |
-| `03_incucyte_semi_automatic` | Cellpose-SAM proposes nuclei on the nuclear marker for all patches, you review them in micro-SAM with phase contrast alongside | Needs the OMERO server with the plate, a desktop session for napari |
+| `01_tumour_spheroids` | A published annotated dataset (Zenodo 10.5281/zenodo.14832406) described afterwards in the Bioimage Annotation Schema | Internet only: downloads the public record |
+| `02_incucyte_semi_automatic` | Nuclei in phase-contrast time-lapse images: Cellpose-SAM proposes nuclei on the nuclear marker, you review them in micro-SAM with phase contrast alongside; plus the training and scoring of the paper's models | The OMERO server with the plate and a desktop session for napari; the result tables and `experiment/scripts/paper_bootstrap.py` need neither |
 
 ## Run
 
@@ -39,7 +38,7 @@ downloads about 260 MB into `01_tumour_spheroids/data/`, which is not tracked in
 Each notebook is paired with a `.py` file of the same name (jupytext, percent format), which is the
 version to read in a diff.
 
-## Example 3: what to install
+## Example 2: what to install
 
 Once, next to this repository:
 
@@ -48,7 +47,7 @@ git clone https://github.com/maartenpaul/napari-multi-segmenter.git ~/Documents/
 cd ~/Documents/GitHub/napari-multi-segmenter && ./setup.sh cellpose4   # the Cellpose-SAM model environment
 ```
 
-Then `pixi install` here, `pixi run lab`, and open `03_incucyte_semi_automatic/annotate.ipynb`.
+Then `pixi install` here, `pixi run lab`, and open `02_incucyte_semi_automatic/annotate.ipynb`.
 The notebook looks for the model environments in `~/Documents/GitHub/napari-multi-segmenter/envs`;
 elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
 
@@ -57,24 +56,19 @@ elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
 - `01_tumour_spheroids/describe_published_set.ipynb`: download, inventory, description, validation,
   and the description as RO-Crate, Croissant and bioimage.io dataset description. `description/`
   holds the documents the notebook wrote.
-- `02_phase_contrast_automatic_labels/which_wells.ipynb`: F1 per treatment for two training sets.
-  The training scripts are in `project_incucyte_AI_segmentation` (branch `showcase-pipeline`).
-- `03_incucyte_semi_automatic/annotate.ipynb`: make the set from `incucyte_nuclei.yaml`, let
-  Cellpose-SAM propose the nuclei of all patches, review them in micro-SAM, export the
-  phase-contrast patches with their masks, and describe the set. `helpers.py` holds the proposal
-  and review code the notebook calls. Next to it: the division into subsets (`split_report.csv`),
-  the patches reviewed (`reviewed.txt`) and proposals against reviewed masks
-  (`proposal_vs_reviewed.csv`).
-- `03_incucyte_semi_automatic/figure.py`: a figure of the first test (time points 8 and 24), from
-  the scores in `results/`.
-- `03_incucyte_semi_automatic/experiment/`: the training and scoring scripts of the paper's
+- `02_incucyte_semi_automatic/annotate.ipynb`: make the annotated dataset from
+  `incucyte_nuclei.yaml`, let Cellpose-SAM propose the nuclei, review them in micro-SAM, export the
+  phase-contrast patches with their masks, and describe the dataset. `helpers.py` holds the proposal
+  and review code the notebook calls; `split_report.csv` is the division into subsets and
+  `reviewed.txt` the units accepted in review.
+- `02_incucyte_semi_automatic/experiment/`: the training and scoring scripts of the paper's
   phase-contrast experiment, as they were run on SURF Research Cloud, the result tables, and
   `paper_bootstrap.py`, which gives the paper's intervals from those tables. See its README.
-- `03_incucyte_semi_automatic/deposits/`: the scripts that built the Zenodo records of the annotated
+- `02_incucyte_semi_automatic/deposits/`: the scripts that built the Zenodo records of the annotated
   dataset (10.5281/zenodo.25129361) and of the six models (10.5281/zenodo.25164346).
 - Not in this repository (git ignores them): the exported patches (`training_data/`, in the Zenodo
   record of the dataset), the proposals as the model made them (`proposals/`), the model predictions
-  and the trained models (Zenodo). The notebook writes the first two; the figure script needs them.
+  and the trained models (Zenodo).
 
 ## Licence
 

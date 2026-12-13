@@ -19,7 +19,7 @@ hand-corrected patches added to A2's frames); their rows are in the tables.
 
 | Script | What it does | Writes |
 |---|---|---|
-| `v4_check.py` | Checks the patches and the division into subsets (`../incucyte_nuclei_v4_split.csv`) against the images | `results/patches_t8_t24/patches.csv` |
+| `v4_check.py` | Checks the patches and the division into subsets (`incucyte_nuclei_v4_split.csv`) against the images | `results/patches_t8_t24/patches.csv` |
 | `v4_models.py` | `prep`, `train ARM --seed K`, `predict RUN`: training data, fine-tuning (100 epochs of 576 images, batch 8, learning rate 1e-5, weight decay 0.1, final checkpoint), prediction | models, predictions |
 | `v4_lane.sh` | Runs a list of training jobs on one GPU | |
 | `matching.py` | One-to-one matching at IoU 0.5 (and at 0.3, and centroid hits), precision, recall, F1 | |
@@ -30,6 +30,7 @@ hand-corrected patches added to A2's frames); their rows are in the tables.
 | `v4_score_t2.py` | Scores the 16 test patches of time point 2 (added later), from the whole-frame predictions | `results/patches_t2/` |
 | `v4_score_flavo_frames.py` | Scores the flavopiridol frames corrected by hand (time points 4, 16, 20) | `results/flavopiridol_frames/scores.csv`, `summary.csv` |
 | `paper_bootstrap.py` | Paired bootstraps A1 - A2 of the paper: 48 test patches, flavopiridol frames | `results/paper_bootstrap.csv` |
+| `proposal_agreement.py` | Proposals (Cellpose-SAM on iRFP) against the hand-corrected masks of the test subset | `results/proposal_agreement.csv` |
 
 ## Numbers in the paper and where they come from
 
