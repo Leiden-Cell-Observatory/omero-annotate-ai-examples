@@ -4,7 +4,21 @@ Notebooks for the workflow examples of the manuscript on
 [omero-annotate-ai](https://github.com/Leiden-Cell-Observatory/omero_annotate_ai) and the
 [Bioimage Annotation Schema](https://github.com/Leiden-Cell-Observatory/bioimage-annotation-schema).
 
-**Private for now.** To be made public with the submission.
+## The workflow in a few calls
+
+```python
+from omero_annotate_ai import (TrainingSet, create_omero_connection_widget,
+                               export_training_set, load_config_from_yaml)
+
+connection = create_omero_connection_widget(); connection.display()      # log in to OMERO
+conn = connection.get_connection()
+ts = TrainingSet.create(load_config_from_yaml("my_set.yaml"), conn)       # select images, divide into subsets
+ts.annotate()                                                              # micro-SAM in napari, saved to OMERO
+export_training_set(ts.table_id, "training_data", conn)                   # images and masks for training
+ts.write_ro_crate(); ts.write_croissant()                                  # the description, for sharing
+```
+
+The examples below follow these steps on real data.
 
 | Folder | Example | State |
 |---|---|---|
@@ -34,7 +48,7 @@ git clone https://github.com/maartenpaul/napari-multi-segmenter.git ~/Documents/
 cd ~/Documents/GitHub/napari-multi-segmenter && ./setup.sh cellpose4   # the Cellpose-SAM model environment
 ```
 
-Then `pixi install` here, `pixi run lab`, and open `03_incucyte_semi_automatic/annotate_v4.ipynb`.
+Then `pixi install` here, `pixi run lab`, and open `03_incucyte_semi_automatic/annotate.ipynb`.
 The notebook looks for the model environments in `~/Documents/GitHub/napari-multi-segmenter/envs`;
 elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
 
@@ -45,17 +59,18 @@ elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
   holds the documents the notebook wrote.
 - `02_phase_contrast_automatic_labels/which_wells.ipynb`: F1 per treatment for two training sets.
   The training scripts are in `project_incucyte_AI_segmentation` (branch `showcase-pipeline`).
-- `03_incucyte_semi_automatic/annotate_v4.ipynb`: connect, make the training set from
-  `incucyte_nuclei_v4.yaml`, check the split, let Cellpose-SAM propose the nuclei of all patches
-  (first session), review them in micro-SAM (review sessions), export phase-contrast patches with
-  their labels. Next to it: the split (`_split.csv`), the patches looked at (`_reviewed.txt`) and
-  proposals against reviewed masks per patch (`_proposal_vs_reviewed.csv`).
-- `03_incucyte_semi_automatic/figure_v4.py`: the figure, from the scores in `results_v4/` of the
-  models trained on these patches.
-- Not in this repository (git ignores them; to be published in the BioImage Archive and on
-  Zenodo): the exported patches (`training_data_v4/`), the proposals as the model made them
-  (`incucyte_nuclei_v4_proposals/`), model predictions and the trained models. The notebook
-  writes the first two; the figure script needs them.
+- `03_incucyte_semi_automatic/annotate.ipynb`: make the set from `incucyte_nuclei.yaml`, let
+  Cellpose-SAM propose the nuclei of all patches, review them in micro-SAM, export the
+  phase-contrast patches with their masks, and describe the set. `helpers.py` holds the proposal
+  and review code the notebook calls. Next to it: the division into subsets (`split_report.csv`),
+  the patches reviewed (`reviewed.txt`) and proposals against reviewed masks
+  (`proposal_vs_reviewed.csv`).
+- `03_incucyte_semi_automatic/figure.py`: the figure, from the scores in `results/` of the models
+  trained on these patches.
+- Not in this repository (git ignores them; published in the BioImage Archive and on Zenodo): the
+  exported patches (`training_data/`), the proposals as the model made them (`proposals/`), model
+  predictions and the trained models. The notebook writes the first two; the figure script needs
+  them.
 
 ## Licence
 

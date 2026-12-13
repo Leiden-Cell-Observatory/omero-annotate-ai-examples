@@ -1,35 +1,11 @@
-# Nuclei in Incucyte time-lapse images, set B: Cellpose-SAM proposes on the nuclear marker
-# (iRFP) for all patches, then you review them in micro-SAM with phase contrast shown next
-# to it (annotate_v4.ipynb).
+# Nuclei in Incucyte time-lapse images: Cellpose-SAM proposes on the nuclear marker (iRFP) for
+# all patches, then you review them in micro-SAM with phase contrast shown next to it
+# (annotate.ipynb).
 #
-# DRAFT 2026-12-09, not created in OMERO yet. Read the TO CHECK lines first: after the set
-# is created, changing the sampling or the split means a new set.
-#
-# Role (see the plan): a model is first trained on automatic iRFP labels (set A, from
-# project_incucyte_AI_segmentation). This small hand-corrected set fine-tunes it and its
-# test split is the benchmark for both models. The automatic labels are wrong where the
-# marker misleads, mainly dead cells in the flavopiridol wells.
-#
-# Differences from v2: without Hs_iRFP (iRFP too weak for reliable labels), timepoints
-# 8 and 24 instead of t=24 only, split by field instead of by well.
-#
-# Size: 8 wells x 4 fields = 32 images; 2 timepoints x 1 patch each = 64 patches.
-# By split (1 / 1 / 2 fields per well): 16 training, 16 validation, 32 test.
-# Test per treatment: flavopiridol 8 patches, bosutinib 8, DMSO 16. The test is the larger
-# part on purpose: it is the benchmark for the models trained on automatic labels too.
-# The package samples every image the same way, so extra weight on flavopiridol cannot
-# be expressed; 64 evenly is the nearest to the 48 planned.
-# TO CHECK:
-#   - timepoints are fixed at 8 and 24 for every field. Timepoint 0 is blank in 14 fields
-#     and has to stay out, and mode: random cannot leave a timepoint out (it draws from
-#     all of them). Random draws from a listed range are asked for in an issue on
-#     omero_annotate_ai; until then two fixed timepoints, one early and one late.
-#   - stratify_by: [well] gives every well 1 training, 1 validation and 2 test fields
-#     (simulated with plan_split). The first attempt, set incucyte_nuclei_v4 on OMERO,
-#     was stratified by cell line and treatment and put no treated field in training
-#     (the package fills test and validation first, over the strata in turn): not used.
-#     Look at the split report before annotating.
-#   - set A has to be trained with this same field assignment (export the split report).
+# 8 wells (per cell line: two DMSO, one flavopiridol, one bosutinib) x 4 fields = 32 images; one
+# 160 x 160 patch per field and time point. Divided by field, stratified by well: per well 1
+# training, 1 validation and 2 test fields. All time points of a field stay in one subset.
+# Time point 0 is blank in some fields and is left out.
 config_version: 4
 name: incucyte_nuclei_v4
 description: >-
@@ -62,7 +38,6 @@ methodology:
   annotation_types: [segmentation_mask]
   mask_kind: instance
   method: semi_automatic
-  # TO CHECK: the two rules below are a proposal, write them as you will apply them.
   criteria: >-
     Every nucleus of a live cell in the patch, including nuclei cut by the patch edge.
     Dead cells and debris are not labelled, also when they are bright in iRFP: cells that
@@ -73,8 +48,7 @@ methodology:
   coverage: all
   # Tools are filled in by the package: micro-SAM from ai_model (the model used for
   # correcting, not the model trained later), and the model that proposed each mask
-  # (Cellpose-SAM cpsam_v2, recorded per patch by annotate_v4.ipynb).
-  # TO CHECK: licence of the Cellpose-SAM weights before publishing.
+  # (Cellpose-SAM cpsam_v2, recorded per patch).
 
 classes:
   - name: nucleus
@@ -83,7 +57,7 @@ classes:
 sampling:
   label_channel: 0                  # iRFP: drawn on
   input_channels: [1]               # phase contrast: what the model learns from
-  timepoints: {mode: specific, values: [8, 24]}  # per image; early and late, never 0
+  timepoints: {mode: specific, values: [8, 24]}  # timepoint 2 added with add_units (annotate.ipynb)
   patches: {width: 160, height: 160, per_image: 1, random: true}
 
 display:

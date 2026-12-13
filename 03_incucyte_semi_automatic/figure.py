@@ -1,13 +1,13 @@
 """Draft figure for example 03: semi-automatic nuclei annotation on Incucyte plate 4176.
 
 Reads only files in this folder:
-  training_data_v4/            test patches (phase contrast, iRFP, reviewed labels)
-  incucyte_nuclei_v4_proposals Cellpose-SAM proposals on iRFP, before review
-  incucyte_nuclei_v4_proposal_vs_reviewed.csv   what the review changed
-  results_v4/                  scores and predictions of the models trained on SURF Research Cloud
+  training_data/               test patches (phase contrast, iRFP, reviewed labels)
+  proposals/                   Cellpose-SAM proposals on iRFP, before review
+  proposal_vs_reviewed.csv   what the review changed
+  results/                     scores and predictions of the models trained on SURF Research Cloud
                                (copied from Research Drive, Projects/omero_annotate_ai_incucyte_v4)
 
-Run: pixi run python 03_incucyte_semi_automatic/figure_v4.py
+Run: pixi run python 03_incucyte_semi_automatic/figure.py
 """
 from pathlib import Path
 
@@ -19,9 +19,9 @@ from scipy.optimize import linear_sum_assignment
 from skimage.measure import find_contours
 
 HERE = Path(__file__).parent
-DATA = HERE / "training_data_v4"
-PROPOSALS = HERE / "incucyte_nuclei_v4_proposals"
-RESULTS = HERE / "results_v4"
+DATA = HERE / "training_data"
+PROPOSALS = HERE / "proposals"
+RESULTS = HERE / "results"
 OUT = HERE / "figures"
 
 # One test patch per cell line at 24 h in which the review changed something.
@@ -91,7 +91,7 @@ def main():
                          "pdf.fonttype": 42, "svg.fonttype": "none", "axes.spines.top": False,
                          "axes.spines.right": False, "xtick.major.width": 0.6, "xtick.labelsize": 6, "ytick.labelsize": 6, "ytick.major.width": 0.6})
     scores = pd.read_csv(RESULTS / "scores_per_patch.csv")
-    review = pd.read_csv(HERE / "incucyte_nuclei_v4_proposal_vs_reviewed.csv")
+    review = pd.read_csv(HERE / "proposal_vs_reviewed.csv")
     meta = review.set_index("annotation_id")
 
     fig = plt.figure(figsize=(180 * MM, 140 * MM), layout="constrained")
@@ -186,7 +186,7 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     for ext in ["pdf", "png"]:
-        fig.savefig(OUT / f"figure_incucyte_v4.{ext}", dpi=400, facecolor="white")
+        fig.savefig(OUT / f"figure_incucyte.{ext}", dpi=400, facecolor="white")
     print("written to", OUT)
 
 
