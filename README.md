@@ -65,12 +65,16 @@ elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
   and review code the notebook calls. Next to it: the division into subsets (`split_report.csv`),
   the patches reviewed (`reviewed.txt`) and proposals against reviewed masks
   (`proposal_vs_reviewed.csv`).
-- `03_incucyte_semi_automatic/figure.py`: the figure, from the scores in `results/` of the models
-  trained on these patches.
-- Not in this repository (git ignores them; published in the BioImage Archive and on Zenodo): the
-  exported patches (`training_data/`), the proposals as the model made them (`proposals/`), model
-  predictions and the trained models. The notebook writes the first two; the figure script needs
-  them.
+- `03_incucyte_semi_automatic/figure.py`: a figure of the first test (time points 8 and 24), from
+  the scores in `results/`.
+- `03_incucyte_semi_automatic/experiment/`: the training and scoring scripts of the paper's
+  phase-contrast experiment, as they were run on SURF Research Cloud, the result tables, and
+  `paper_bootstrap.py`, which gives the paper's intervals from those tables. See its README.
+- `03_incucyte_semi_automatic/deposits/`: the scripts that built the Zenodo records of the annotated
+  dataset (10.5281/zenodo.25129361) and of the six models (10.5281/zenodo.25164346).
+- Not in this repository (git ignores them): the exported patches (`training_data/`, in the Zenodo
+  record of the dataset), the proposals as the model made them (`proposals/`), the model predictions
+  and the trained models (Zenodo). The notebook writes the first two; the figure script needs them.
 
 ## Licence
 

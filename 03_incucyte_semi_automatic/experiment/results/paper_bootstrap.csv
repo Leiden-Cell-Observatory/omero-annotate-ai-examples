@@ -1,0 +1,6 @@
+test,f1_difference,ci_low,ci_high,n_units
+"48 test patches, time points 2, 8 and 24",0.008,-0.006,0.024,48
+"flavopiridol frames corrected by hand, time point 4",-0.058,-0.118,0.0,4
+"flavopiridol frames corrected by hand, time point 16",-0.17,-0.21,-0.133,4
+"flavopiridol frames corrected by hand, time point 20",-0.053,-0.275,0.018,4
+"flavopiridol frames, automatic masks, time points 1 to 36",-0.094,-0.151,-0.048,4

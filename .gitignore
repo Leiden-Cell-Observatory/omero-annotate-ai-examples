@@ -21,3 +21,4 @@ to_remove/
 03_incucyte_semi_automatic/results/predictions/
 03_incucyte_semi_automatic/models/
 03_incucyte_semi_automatic/results/REPORT_SRC.md
+03_incucyte_semi_automatic/deposits/*/upload/

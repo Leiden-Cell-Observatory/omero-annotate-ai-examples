@@ -1,0 +1,10 @@
+# Environment for the pytorch_state_dict weights (the torchscript weights need only PyTorch).
+name: cellpose-sam-flows
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - cellpose==4.2.1
+      - torch>=2.5
