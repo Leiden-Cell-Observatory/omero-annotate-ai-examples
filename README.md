@@ -70,6 +70,12 @@ elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
   record of the dataset), the proposals as the model made them (`proposals/`), the model predictions
   and the trained models (Zenodo).
 
+## Acknowledgements
+
+Part of the work has been enabled by the [NL-BioImaging](https://github.com/NL-BioImaging)
+infrastructure sponsored by NWO National Roadmap for Large-Scale Research Infrastructure
+(NWO 184.036.012; https://doi.org/10.61686/WEVNV54215).
+
 ## Licence
 
 Code and notebooks: BSD 3-Clause, see `LICENSE`. Data files in this repository (tables, split and
