@@ -29,9 +29,7 @@ jupytext = ">=1.19.7,<2"
 # not on PyPI yet: installed from the repository
 bioimage-annotation-schema = { git = "https://github.com/Leiden-Cell-Observatory/bioimage-annotation-schema.git" }
 ezomero = ">=3.2.3, <4"
-# local checkout while the package is ahead of its last release; replace by the release before
-# this repository is made public
-omero-annotate-ai = { path = "../omero_annotate_ai", editable = true }
+omero-annotate-ai = ">=0.6.1,<0.7"
 # the "Segment with model" dock in napari (example 2); the models themselves run in
 # their own environments, made once by that repository's ./setup.sh
 napari-multi-segmenter = { git = "https://github.com/maartenpaul/napari-multi-segmenter.git" }
@@ -39,3 +37,20 @@ bia-mifa-models = { git = "https://github.com/BioImage-Archive/bia-mifa-models.g
 
 [tasks]
 lab = "jupyter lab"
+
+# a small environment for score_models.ipynb (example 2): scores the paper's models from the
+# dataset record on Zenodo; no OMERO, napari or GPU.
+# Run with: pixi run -e score jupyter lab
+[feature.score.dependencies]
+python = "3.12.*"
+jupyterlab = "*"
+numpy = "*"
+scipy = "*"
+pandas = "*"
+matplotlib = "*"
+tifffile = "*"
+imagecodecs = "*"
+scikit-image = ">=0.26.0,<0.27"
+
+[environments]
+score = { features = ["score"], no-default-feature = true }

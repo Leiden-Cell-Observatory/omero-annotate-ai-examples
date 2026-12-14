@@ -23,7 +23,7 @@ The two examples follow these steps on real data, one for each dataset of the pa
 | Folder | Example | Needs |
 |---|---|---|
 | `01_tumour_spheroids` | A published annotated dataset (Zenodo 10.5281/zenodo.14832406) described afterwards in the Bioimage Annotation Schema | Internet only: downloads the public record |
-| `02_incucyte_semi_automatic` | Nuclei in phase-contrast time-lapse images: Cellpose-SAM proposes nuclei on the nuclear marker, you review them in micro-SAM with phase contrast alongside; plus the training and scoring of the paper's models | The OMERO server with the plate and a desktop session for napari; the result tables and `experiment/scripts/paper_bootstrap.py` need neither |
+| `02_incucyte_semi_automatic` | Nuclei in phase-contrast time-lapse images: Cellpose-SAM proposes nuclei on the nuclear marker, you review them in micro-SAM with phase contrast alongside; plus the training and scoring of the paper's models | The OMERO server with the plate and a desktop session for napari; `score_models.ipynb`, which recomputes the scores of the paper, needs neither |
 
 ## Run
 
@@ -37,6 +37,19 @@ downloads about 260 MB into `01_tumour_spheroids/data/`, which is not tracked in
 
 Each notebook is paired with a `.py` file of the same name (jupytext, percent format), which is the
 version to read in a diff.
+
+## The scores of the paper, without OMERO
+
+`02_incucyte_semi_automatic/score_models.ipynb` recomputes the scores of the phase-contrast models
+in the paper (Figure 5c, Results and Methods) from the dataset record on Zenodo
+(10.5281/zenodo.25129361), which it downloads (about 90 MB), and the models' predictions on the
+test subset in `02_incucyte_semi_automatic/scores/`. It needs no OMERO server, napari or GPU, and has
+its own small environment:
+
+```bash
+pixi install -e score
+pixi run -e score jupyter lab 02_incucyte_semi_automatic/score_models.ipynb
+```
 
 ## Example 2: what to install
 
@@ -61,14 +74,18 @@ elsewhere, set `SEGMENTER_ENVS` to that `envs` folder.
   phase-contrast patches with their masks, and describe the dataset. `helpers.py` holds the proposal
   and review code the notebook calls; `split_report.csv` is the division into subsets and
   `reviewed.txt` the units accepted in review.
+- `02_incucyte_semi_automatic/score_models.ipynb`: the scores of the paper's phase-contrast models
+  against the hand-reviewed test subset, per run and per treatment, and Figure 5c. `scoring.py`
+  holds the functions it calls; `scores/` holds the predictions on the test subset
+  (`test_predictions.npz`) and the table the notebook writes (`model_scores_per_run.csv`).
 - `02_incucyte_semi_automatic/experiment/`: the training and scoring scripts of the paper's
-  phase-contrast experiment, as they were run on SURF Research Cloud, the result tables, and
-  `paper_bootstrap.py`, which gives the paper's intervals from those tables. See its README.
+  phase-contrast experiment, as they were run on SURF Research Cloud, and their result tables. See
+  its README.
 - `02_incucyte_semi_automatic/deposits/`: the scripts that built the Zenodo records of the annotated
   dataset (10.5281/zenodo.25129361) and of the six models (10.5281/zenodo.25164346).
 - Not in this repository (git ignores them): the exported patches (`training_data/`, in the Zenodo
   record of the dataset), the proposals as the model made them (`proposals/`), the model predictions
-  and the trained models (Zenodo).
+  on whole frames and the trained models (Zenodo).
 
 ## Acknowledgements
 

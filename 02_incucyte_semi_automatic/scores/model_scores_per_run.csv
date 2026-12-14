@@ -1,0 +1,50 @@
+test_data,run,arm,seed,group,timepoint,n_true,n_pred,tp,f1
+patches t2/t8/t24,proposals,,,all,,485,498,470,0.9563
+patches t2/t8/t24,A1__seed0,A1,0,all,,485,456,351,0.746
+patches t2/t8/t24,A1__seed1,A1,1,all,,485,456,349,0.7418
+patches t2/t8/t24,A1__seed2,A1,2,all,,485,453,348,0.742
+patches t2/t8/t24,A2__seed0,A2,0,all,,485,450,345,0.738
+patches t2/t8/t24,A2__seed1,A2,1,all,,485,450,345,0.738
+patches t2/t8/t24,A2__seed2,A2,2,all,,485,448,343,0.7353
+patches t2/t8/t24,proposals,,,DMSO,,298,308,292,0.9637
+patches t2/t8/t24,A1__seed0,A1,0,DMSO,,298,293,224,0.758
+patches t2/t8/t24,A1__seed1,A1,1,DMSO,,298,294,223,0.7534
+patches t2/t8/t24,A1__seed2,A1,2,DMSO,,298,290,222,0.7551
+patches t2/t8/t24,A2__seed0,A2,0,DMSO,,298,289,220,0.7496
+patches t2/t8/t24,A2__seed1,A2,1,DMSO,,298,285,218,0.7479
+patches t2/t8/t24,A2__seed2,A2,2,DMSO,,298,285,217,0.7444
+patches t2/t8/t24,proposals,,,bosutinib,,178,182,171,0.95
+patches t2/t8/t24,A1__seed0,A1,0,bosutinib,,178,156,124,0.7425
+patches t2/t8/t24,A1__seed1,A1,1,bosutinib,,178,155,123,0.7387
+patches t2/t8/t24,A1__seed2,A1,2,bosutinib,,178,156,123,0.7365
+patches t2/t8/t24,A2__seed0,A2,0,bosutinib,,178,153,122,0.7372
+patches t2/t8/t24,A2__seed1,A2,1,bosutinib,,178,157,124,0.7403
+patches t2/t8/t24,A2__seed2,A2,2,bosutinib,,178,155,123,0.7387
+patches t2/t8/t24,proposals,,,flavopiridol,,9,8,7,0.8235
+patches t2/t8/t24,A1__seed0,A1,0,flavopiridol,,9,7,3,0.375
+patches t2/t8/t24,A1__seed1,A1,1,flavopiridol,,9,7,3,0.375
+patches t2/t8/t24,A1__seed2,A1,2,flavopiridol,,9,7,3,0.375
+patches t2/t8/t24,A2__seed0,A2,0,flavopiridol,,9,8,3,0.3529
+patches t2/t8/t24,A2__seed1,A2,1,flavopiridol,,9,8,3,0.3529
+patches t2/t8/t24,A2__seed2,A2,2,flavopiridol,,9,8,3,0.3529
+flavopiridol whole frames,proposals,,,flavopiridol,4,194,348,188,0.6937
+flavopiridol whole frames,A1__seed0,A1,0,flavopiridol,4,194,150,95,0.5523
+flavopiridol whole frames,A1__seed1,A1,1,flavopiridol,4,194,151,97,0.5623
+flavopiridol whole frames,A1__seed2,A1,2,flavopiridol,4,194,153,97,0.5591
+flavopiridol whole frames,A2__seed0,A2,0,flavopiridol,4,194,165,110,0.6128
+flavopiridol whole frames,A2__seed1,A2,1,flavopiridol,4,194,169,111,0.6116
+flavopiridol whole frames,A2__seed2,A2,2,flavopiridol,4,194,160,110,0.6215
+flavopiridol whole frames,proposals,,,flavopiridol,16,67,277,62,0.3605
+flavopiridol whole frames,A1__seed0,A1,0,flavopiridol,16,67,36,11,0.2136
+flavopiridol whole frames,A1__seed1,A1,1,flavopiridol,16,67,38,9,0.1714
+flavopiridol whole frames,A1__seed2,A1,2,flavopiridol,16,67,25,9,0.1957
+flavopiridol whole frames,A2__seed0,A2,0,flavopiridol,16,67,57,21,0.3387
+flavopiridol whole frames,A2__seed1,A2,1,flavopiridol,16,67,53,22,0.3667
+flavopiridol whole frames,A2__seed2,A2,2,flavopiridol,16,67,51,22,0.3729
+flavopiridol whole frames,proposals,,,flavopiridol,20,45,266,40,0.2572
+flavopiridol whole frames,A1__seed0,A1,0,flavopiridol,20,45,47,7,0.1522
+flavopiridol whole frames,A1__seed1,A1,1,flavopiridol,20,45,59,5,0.0962
+flavopiridol whole frames,A1__seed2,A1,2,flavopiridol,20,45,40,5,0.1176
+flavopiridol whole frames,A2__seed0,A2,0,flavopiridol,20,45,118,13,0.1595
+flavopiridol whole frames,A2__seed1,A2,1,flavopiridol,20,45,111,14,0.1795
+flavopiridol whole frames,A2__seed2,A2,2,flavopiridol,20,45,105,14,0.1867
